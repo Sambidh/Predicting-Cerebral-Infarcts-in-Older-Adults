@@ -1,0 +1,81 @@
+---
+title: "Predicting Cerebral Infarcts in Older Adults"
+author: "Sambidh Rai"
+date: "2026-07-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# libraries
+
+```
+
+# 1 Introduction
+
+# 2 Methods and Analysis
+
+## 2.1 Data Preparation
+
+```{r}
+data <- read.csv("Infarcts.csv")
+head(data)
+```
+
+```{r}
+str(data)
+```
+
+```{r}
+reduced.data <- subset(
+  data,
+  !is.na(INFARCTS) &
+    !is.na(DSST) &
+    !is.na(AAI) &
+    !is.na(SBP) &
+    !is.na(PACK_YEARS)
+)
+
+reduced.data$INFARCTS <- factor(
+  reduced.data$INFARCTS,
+  levels = c(0,1),
+  labels = c("No", "Yes")
+)
+
+# Number of observations retained
+nrow(reduced.data)
+
+# Class counts and proportion
+class_counts <- table(reduced.data$INFARCTS)
+class_proportions <- prop.table(class_counts)
+
+class_counts
+round(class_proportions, 4)
+```
+
+```{r}
+levels(reduced.data$INFARCTS)
+```
+
+```{r}
+selected_variables <- c(
+  "INFARCTS",
+  "DSST",
+  "AAI",
+  "SBP",
+  "PACK_YEARS"
+)
+
+colSums(is.na(data[selected_variables]))
+colSums(is.na(reduced.data[selected_variables]))
+```
+
+```{r}
+retained_percentage <-
+  nrow(reduced.data) / nrow(data) * 100
+
+round(retained_percentage, 2)
+```
